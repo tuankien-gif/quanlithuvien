@@ -1,14 +1,22 @@
 #include <string>
+#include <memory>
 
 class User 
 {
 public:
-    User() = default;
+    User();
     virtual ~User() = default;
 
-    bool login();
+    void login();
     void logout();
     void updateProfile();
-};
 
+    int userId;
+    std::string fullName;
+    std::string email;
+    std::string phone;
+    std::string password;
+    std::string role;   
+    std::string status; 
+};
 #endif 
