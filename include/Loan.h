@@ -1,7 +1,6 @@
 #include <string>
 #include <memory>
 #include <ctime>
-
 class Loan 
 {
 public:
@@ -16,6 +15,5 @@ public:
     std::time_t returnDate;
     double fine;
 };
-
 #endif 
 
