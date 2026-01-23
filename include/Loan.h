@@ -15,8 +15,6 @@ public:
     std::time_t dueDate;
     std::time_t returnDate;
     double fine;
-    std::string status; 
-    std::shared_ptr<Book> book;
 };
 
 #endif 
