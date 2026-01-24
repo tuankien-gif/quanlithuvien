@@ -15,5 +15,4 @@ public:
     std::time_t returnDate;
     double fine;
 };
-#endif 
 
