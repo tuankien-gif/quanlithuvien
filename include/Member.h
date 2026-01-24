@@ -2,7 +2,14 @@
 #define MEMBER_H
 
 #include "User.h"
+#include "Book.h"
+#include "Loan.h"
+#include "Reservation.h"
 #include <string>
+#include <vector>
+
+// Constants
+const int MAX_BORROWED_BOOKS = 5;
 
 class Member : public User {
 public:
@@ -13,10 +20,16 @@ public:
            std::string address);
     ~Member() override = default;
 
-    // Core Actions
-    bool borrowBook();
-    bool returnBook();
-    bool reserveBook();
+    // Core Actions - Full Implementation
+    bool borrowBook(Book& book, int loanId);
+    bool returnBook(Loan& loan, Book& book);
+    bool reserveBook(Book& book, int reservationId);
+    bool cancelReservation(Reservation& reservation);
+
+    // Checking methods
+    bool canBorrow() const;  // Kiểm tra có thể mượn thêm không
+    bool hasOverdueBooks() const;
+    int getBorrowedCount() const;
 
     // Getters for Member-specific fields
     std::string getMssv() const;
@@ -24,6 +37,8 @@ public:
     std::string getGender() const;
     std::string getAddress() const;
     std::string getMemberCode() const;
+    std::vector<Loan> getBorrowedBooks() const;
+    std::vector<Reservation> getReservations() const;
 
     // Setters
     void setAddress(const std::string& newAddress);
@@ -40,6 +55,10 @@ protected:
     std::string dateOfBirth; // Format: "YYYY-MM-DD"
     std::string gender;      // "Male", "Female", "Other"
     std::string address;
+    
+    // Tracking borrowed books and reservations
+    std::vector<Loan> activeLoans;
+    std::vector<Reservation> activeReservations;
 };
 
 #endif // MEMBER_H
