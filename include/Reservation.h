@@ -1,3 +1,6 @@
+#ifndef RESERVATION_H
+#define RESERVATION_H
+
 #include <string>
 #include <ctime>
 #include <memory>
@@ -12,5 +15,5 @@ public:
     std::time_t reserveDate;
     std::string status; 
 };
-#endif 
 
+#endif // RESERVATION_H

@@ -1,6 +1,10 @@
+#ifndef LOAN_H
+#define LOAN_H
+
 #include <string>
 #include <memory>
 #include <ctime>
+
 class Loan 
 {
 public:
@@ -15,5 +19,5 @@ public:
     std::time_t returnDate;
     double fine;
 };
-#endif 
 
+#endif // LOAN_H

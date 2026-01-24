@@ -1,4 +1,8 @@
+#ifndef BOOK_H
+#define BOOK_H
+
 #include <string>
+
 class Book 
 {
 public:
@@ -18,5 +22,4 @@ public:
     std::string status; 
 };
 
-#endif 
-
+#endif // BOOK_H
