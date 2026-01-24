@@ -34,9 +34,8 @@ protected:
     std::string phone;
     std::string password;
     std::string role;   
-    std::string status;
-    int failedLoginAttempts;
+    std::string status; 
+    int failedLoginAttempts; 
 };
 
-#endif // USER_H
-
+#endif // ADMIN_H
