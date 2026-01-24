@@ -1,6 +1,3 @@
-#ifndef RESERVATION_H
-#define RESERVATION_H
-
 #include <string>
 #include <ctime>
 #include <memory>
@@ -16,4 +13,3 @@ public:
     std::string status; 
 };
 
-#endif // RESERVATION_H
