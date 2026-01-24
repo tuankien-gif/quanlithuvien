@@ -18,5 +18,3 @@ public:
     std::string status; 
 };
 
-#endif 
-

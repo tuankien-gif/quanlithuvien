@@ -19,4 +19,4 @@ public:
     std::string role;   
     std::string status; 
 };
-#endif 
+

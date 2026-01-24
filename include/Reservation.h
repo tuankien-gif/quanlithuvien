@@ -12,5 +12,4 @@ public:
     std::time_t reserveDate;
     std::string status; 
 };
-#endif 
 

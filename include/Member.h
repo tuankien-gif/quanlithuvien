@@ -1,7 +1,7 @@
 #include "User.h"
 #include <string>
 
-class Member : public User 
+class Member : public User
 {
 public:
     Member();
@@ -12,5 +12,3 @@ public:
     bool reserveBook();
     std::string memberCode;
 };
-
-#endif 
