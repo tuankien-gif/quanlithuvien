@@ -1,39 +1,53 @@
-#pragma once
-#include <string>
-using namespace std;
+#ifndef BOOK_H
+#define BOOK_H
 
-enum bookStatus
-{
-    AVAILABLE,   // có thể mượn
-    UNAVAILABLE, // không thể mượn
-    HIDDEN       // ẩn / ngừng sử dụng
-};
-class Book
-{
+#include <string>
+#include <iostream>
+
+class Book {
 private:
-    int bookId;        // mã sách
-    string title;      // tên sách
-    string author;     // tác giả
-    string category;   // thể loại
-    string publisher;  // nhà xuất bản
-    int publishYear;   // năm xuất bản
-    int quantity;      // số lượng
-    string location;   // vị trí trong thư viện
-    bookStatus status; // trạng thái sách
+    int bookId;
+    std::string title;
+    std::string author;
+    std::string category;
+    int publishYear;
+    int quantity;
+    std::string status;
 
 public:
-    // constructor
+    // Constants
+    static const std::string AVAILABLE;
+    static const std::string UNAVAILABLE;
+
+    // Constructors
     Book();
-    Book(int id, string ten, string tGia, string tLoai, string nhaXuatBan, int namXuatBan, int Sluong, string loc);
+    Book(int id, std::string title, std::string author, std::string category,
+        int publishYear, int quantity);
 
-    // get - set
-    int getBookId();
-    string getTitle();
-    int getQuantity();
-    bookStatus getStatus();
+    // Getters
+    int getBookId() const;
+    std::string getTitle() const;
+    std::string getAuthor() const;
+    std::string getCategory() const;
+    int getPublishYear() const;
+    int getQuantity() const;
+    std::string getStatus() const;
 
-    // functions
-    bool isAvailable(); // kiểm tra có mượn được không
-    void borrowBook();  // mượn sách
-    void returnBook();  // trả sách
+    // Setters
+    void setTitle(const std::string& newTitle);
+    void setAuthor(const std::string& newAuthor);
+    void setCategory(const std::string& newCategory);
+    void setPublishYear(int year);
+    void setQuantity(int newQuantity);
+
+    // Business logic
+    bool isAvailable() const;
+    bool borrowBook();
+    bool returnBook();
+    void updateStatus();
+
+    // Display
+    void displayInfo() const;
 };
+
+#endif // BOOK_H
