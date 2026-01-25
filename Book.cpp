@@ -1,62 +1,79 @@
 #include "Book.h"
+#include <iostream>
 
-Book::Book()
-{
-    bookId = 0;         // mặc định
-    quantity = 0;       // chưa có sách
-    status = AVAILABLE; // trạng thái ban đầu
+// Initialize static constants
+const std::string Book::AVAILABLE = "Available";
+const std::string Book::UNAVAILABLE = "Unavailable";
+
+Book::Book() : bookId(0), publishYear(0), quantity(0), status(AVAILABLE) {}
+
+Book::Book(int id, std::string title, std::string author, std::string category,
+    int publishYear, int quantity)
+    : bookId(id), title(title), author(author), category(category),
+    publishYear(publishYear), quantity(quantity) {
+    updateStatus();
 }
 
-Book::Book(int id, string ten, string tGia, string tLoai, string nhaXuatBan, int namXuatBan, int Sluong, string viTri)
-{
-    bookId = id;                                     // mã sách
-    title = ten;                                     // tên sách
-    author = tGia;                                   // tác giả
-    category = tLoai;                                // thể loại
-    publisher = nhaXuatBan;                          // NXB
-    publishYear = namXuatBan;                        // năm XB
-    quantity = Sluong;                               // số lượng
-    location = viTri;                                // vị trí
-    status = (Sluong > 0) ? AVAILABLE : UNAVAILABLE; // xét trạng thái
+int Book::getBookId() const { return bookId; }
+std::string Book::getTitle() const { return title; }
+std::string Book::getAuthor() const { return author; }
+std::string Book::getCategory() const { return category; }
+int Book::getPublishYear() const { return publishYear; }
+int Book::getQuantity() const { return quantity; }
+std::string Book::getStatus() const { return status; }
+
+void Book::setTitle(const std::string& newTitle) {
+    this->title = newTitle;
 }
 
-int Book::getBookId()
-{
-    return bookId;
+void Book::setAuthor(const std::string& newAuthor) {
+    this->author = newAuthor;
 }
 
-string Book::getTitle()
-{
-    return title;
+void Book::setCategory(const std::string& newCategory) {
+    this->category = newCategory;
 }
 
-int Book::getQuantity()
-{
-    return quantity;
+void Book::setPublishYear(int year) {
+    this->publishYear = year;
 }
 
-bookStatus Book::getStatus()
-{
-    return status;
+void Book::setQuantity(int newQuantity) {
+    this->quantity = newQuantity;
+    updateStatus();
 }
 
-bool Book::isAvailable() // kiểm tra xem sách có thể mượn không
-{
+bool Book::isAvailable() const {
     return status == AVAILABLE && quantity > 0;
 }
 
-void Book::borrowBook()
-{
-    if (isAvailable()) // nếu mượn được
-    {
-        quantity--; // giảm số lượng
-        if (quantity == 0)
-            status = UNAVAILABLE; // hết sách
+bool Book::borrowBook() {
+    if (quantity > 0) {
+        quantity--;
+        updateStatus();
+        return true;
     }
+    return false;
 }
 
-void Book::returnBook()
-{
-    quantity++;         // tăng số lượng
-    status = AVAILABLE; // cập nhật trạng thái
+bool Book::returnBook() {
+    quantity++;
+    updateStatus();
+    return true;
+}
+
+void Book::updateStatus() {
+    status = (quantity > 0) ? AVAILABLE : UNAVAILABLE;
+}
+
+void Book::displayInfo() const {
+    std::cout << "=== BOOK INFO ===" << std::endl;
+    std::cout << "ID: " << bookId << std::endl;
+    std::cout << "Title: " << title << std::endl;
+    std::cout << "Author: " << author << std::endl;
+    std::cout << "Category: " << category << std::endl;
+    std::cout << "Year: " << publishYear << std::endl;
+    std::cout << "Quantity: " << quantity << std::endl;
+    std::cout << "Status: " << status << std::endl;
+    std::cout << "=================" << std::endl;
 }
